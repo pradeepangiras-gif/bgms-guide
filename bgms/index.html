@@ -17,6 +17,7 @@
 <meta name="twitter:description" content="A free, illustrated guide to green building for homeowners, renters, and educators, with costed, climate-specific advice across 6 zones and 500+ cities.">
 <meta name="twitter:image" content="https://angiras.co/assets/illustrations/koppen-climate-tactics.jpg">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="assets/climate-visuals.css">
 <link rel="icon" href="../assets/brand/favicons/bgms-favicon.ico">
 <link rel="apple-touch-icon" href="../assets/brand/favicons/bgms-apple-touch-icon.png">
 <style>
@@ -40,12 +41,18 @@
   .topbar nav a:hover { color: var(--forest-700); text-decoration: none; }
   .topbar .cta { font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; color: #fff; background: var(--terracotta-500); padding: 8px 15px; border-radius: var(--radius-md); }
   .topbar .cta:hover { background: var(--terracotta-700); }
-  @media (max-width: 760px){ .topbar nav { display: none; } }
+  .topbar nav a { white-space: nowrap; }
+  @media (max-width: 860px){
+    .topbar .in { flex-wrap: wrap; padding: 10px 20px 0; gap: 8px 12px; } .brand { flex: 1 1 0; min-width: 0; } .brand img { width: 32px; height: 32px; } .brand b { font-size: 15.5px; line-height: 1.15; } .brand small { display: none; } .topbar .cta { white-space: nowrap; }
+    .topbar nav { order: 9; flex: 0 0 calc(100% + 40px); margin: 0 -20px; padding: 2px 20px 0; gap: 20px; overflow-x: auto; border-top: 1px solid var(--line-soft); }
+    .topbar nav a { padding: 11px 0; font-size: 15px; }
+    .wrap { padding: 0 20px; } section.band { padding: 52px 0; } .sec-head h2 { font-size: 31px; }
+  }
 
   /* hero */
   .hero { padding: 64px 0 26px; }
   .hero .eyebrow { display: block; margin-bottom: 18px; }
-  .hero h1 { font-size: 68px; line-height: 1.0; letter-spacing: -.025em; margin: 0 0 22px; color: var(--ink-900); }
+  .hero h1 { font-size: clamp(44px, 7vw, 68px); line-height: 1.0; letter-spacing: -.025em; margin: 0 0 22px; color: var(--ink-900); }
   .hero h1 em { font-style: italic; color: var(--forest-700); }
   .hero .sub { font-size: 21px; line-height: 1.55; color: var(--ink-600); max-width: 60ch; margin: 0 0 26px; }
   .hero .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -85,16 +92,8 @@
   .sec-head h2 { font-size: 38px; margin: 0 0 12px; }
   .sec-head p { font-size: 17px; color: var(--ink-600); margin: 0; }
 
-  /* zones table */
-  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 760px){ .zones { grid-template-columns: 1fr; } }
-  .zrow { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-xs); border-left: 4px solid var(--zc); transition: box-shadow .2s, transform .2s; }
-  .zrow:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-  .zrow .zname { font-family: var(--font-sans); font-weight: 700; font-size: 16px; color: var(--zc); display: flex; align-items: center; gap: 8px; }
-  .zrow .zname .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--zc); }
-  .zrow .cities { font-family: var(--font-mono); font-size: 12px; color: var(--ink-400); margin: 5px 0 9px; }
-  .zrow .concern { font-size: 14px; color: var(--ink-600); line-height: 1.5; margin: 0; }
-  .zrow .concern b { color: var(--ink-800,var(--ink-700)); font-weight: 600; }
+  /* climate house and city map: see assets/climate-visuals.css */
+  .allcities { margin-top: 56px; } .allcities h3 { font-size: 26px; margin: 0 0 14px; } .allcities .more { margin: 22px 0 0; }
 
   /* chapters */
   .band-alt { background: var(--paper-deep); }
@@ -143,6 +142,15 @@
   .tool p { font-size: 13.5px; color: var(--ink-600); margin: 0; line-height: 1.5; flex: 1; }
   .tool .go { font-family: var(--font-mono); font-size: 12px; color: var(--forest-700); font-weight: 600; }
 
+  .news { margin-top: 34px; border-top: 2px solid var(--forest-700); padding-top: 20px; }
+  .news h3 { font-size: 23px; margin: 0 0 12px; } .news ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,1fr); gap: 20px 40px; }
+  .news li, .news p { font-size: 15.5px; line-height: 1.55; color: var(--ink-600); max-width: none; } .news li b { color: var(--ink-900); display: block; } .news p { margin: 16px 0 0; }
+  @media (max-width: 760px){ .news ul { grid-template-columns: 1fr; gap: 14px; } }
+
+  /* work with the author */
+  .hire { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; } .hire h2 { font-size: 34px; margin: 0 0 10px; } .hire p { font-size: 17.5px; color: var(--ink-600); margin: 0; max-width: 62ch; }
+  @media (max-width: 760px){ .hire { grid-template-columns: 1fr; } }
+
   /* credibility / license */
   .cred { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
   @media (max-width: 760px){ .cred { grid-template-columns: 1fr; } }
@@ -158,7 +166,7 @@
   .license .cite b { color: var(--ink-900); }
 
   /* footer */
-  .foot { background: var(--forest-950); color: var(--text-on-dark); padding: 52px 0 34px; }
+  .foot { background: var(--forest-900); color: var(--text-on-dark); padding: 52px 0 34px; }
   .foot .top { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
   .foot img.mk { width: 52px; height: 52px; }
   .foot b { font-family: var(--font-serif); font-size: 20px; color: #fff; font-weight: 600; }
@@ -186,8 +194,9 @@
       <a href="#zones">Climate zones</a>
       <a href="#chapters">Chapters</a>
       <a href="#tools">Free tools</a>
+      <a href="../index.html">Angiras &amp; Co.</a>
     </nav>
-    <a class="cta" href="#read">Read the guide</a>
+    <a class="cta" href="https://doi.org/10.5281/zenodo.20365824" target="_blank" rel="noopener">Get the guide</a>
   </div>
 </header>
 
@@ -196,17 +205,18 @@
   <section class="hero">
     <span class="eyebrow">Open-access · Version 1.1 · CC BY-NC-ND 4.0</span>
     <h1>Building green,<br><em>made simple.</em></h1>
-    <p class="sub">An illustrated guide that translates sound green-building science into practical, costed steps for homeowners, renters, community educators, and small businesses, across six climate zones and 500+ cities.</p>
+    <p class="sub">An illustrated guide that explains green building in plain terms, with practical steps and their costs. It is written for homeowners, renters, community educators and small businesses, and covers six climate zones and 500+ cities.</p>
     <div class="meta">
-      <span class="pill"><svg data-l="globe"></svg>500+ cities</span>
-      <span class="pill"><svg data-l="layers"></svg>6 climate zones</span>
-      <span class="pill"><svg data-l="book-open"></svg>~70 pages</span>
-      <span class="pill"><svg data-l="unlock"></svg>Free &amp; open access</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>500+ cities</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>6 climate zones</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>~70 pages</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>Free &amp; open access</span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg>Tools updated December 2026</span>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" href="#read"><svg data-l="book-open"></svg>Read the guide</a>
-      <a class="btn btn-secondary" href="#tools"><svg data-l="compass"></svg>Find your climate zone</a>
-      <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.20365824" target="_blank" rel="noopener"><svg data-l="download"></svg>Download (Zenodo)</a>
+      <a class="btn btn-primary" href="https://doi.org/10.5281/zenodo.20365824" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>Get the free guide (PDF)</a>
+      <a class="btn btn-secondary" href="zone-finder.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>Find your climate zone</a>
+      <a class="btn btn-ghost" href="#chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>See what's inside</a>
     </div>
     <p class="byline">By <b>Pradeep Angiras</b> &nbsp;·&nbsp; published by Angiras &amp; Co.™</p>
   </section>
@@ -215,26 +225,26 @@
 <!-- PROMISE + FILTERS -->
 <div class="promise" id="promise">
   <div class="in">
-    <p class="lead">The knowledge exists. The translation <span>didn't — until now.</span></p>
-    <p class="intro">Most green-building knowledge is locked inside standards, rating systems, and technical papers written for specialists. BGMS keeps the rigour and removes the barrier: every recommendation is weighed against three plain filters before it earns a place on the page.</p>
+    <p class="lead">You do not need a technical background to <span>build better.</span></p>
+    <p class="intro">Most green building knowledge sits in standards, rating systems and technical papers written for specialists. This guide explains the same knowledge in plain language. Every recommendation has been checked against three questions.</p>
     <div class="filters">
       <div class="filter" style="--fc:var(--ochre-300)">
-        <span class="n">Filter 01</span>
-        <div class="ic"><svg data-l="wallet"></svg></div>
+        <span class="n">Question 1</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></div>
         <h3>Economy</h3>
-        <p>Can a household actually afford it? Costs are given in real ranges, with payback where it matters, not aspirational figures.</p>
+        <p>Can a household afford it? Costs are given as ranges, with the payback period where a reliable source supports it.</p>
       </div>
       <div class="filter" style="--fc:var(--teal-400)">
-        <span class="n">Filter 02</span>
-        <div class="ic"><svg data-l="wrench"></svg></div>
+        <span class="n">Question 2</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></div>
         <h3>Ease</h3>
-        <p>Can it be done without specialist skills or equipment? If a measure needs a professional, we say so plainly.</p>
+        <p>Can you do it without specialist skills or equipment? If a measure needs a professional, the guide tells you.</p>
       </div>
       <div class="filter" style="--fc:var(--terracotta-400)">
-        <span class="n">Filter 03</span>
-        <div class="ic"><svg data-l="thermometer-sun"></svg></div>
+        <span class="n">Question 3</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2" /> <path d="M12 8a4 4 0 0 0-1.645 7.647" /> <path d="M2 12h2" /> <path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m6.34 17.66-1.41 1.41" /></svg></div>
         <h3>Climate fit</h3>
-        <p>Does it actually work where you live? Every measure is flagged to the climate zones where it delivers, and to those where it doesn't.</p>
+        <p>Does it work where you live? Every measure is marked with the climate zones where it works and the ones where it does not.</p>
       </div>
     </div>
   </div>
@@ -246,27 +256,13 @@
     <div class="sec-head">
       <span class="eyebrow">Six climate zones</span>
       <h2>Find the climate you build in.</h2>
-      <p>Recommendations are organised by zone, because what cools a home in Jaipur can trap damp in Halifax. Each zone carries its own dominant comfort and indoor-air challenge.</p>
+      <p>An evaporative cooler works well in dry Jaipur, but it only adds dampness in humid Chennai. This is why every recommendation is organised by zone. Choose a climate to see what a house there needs.</p>
     </div>
-    <div class="zones">
-      <div class="zrow" style="--zc:var(--zone-hot-humid)">
-        <div><div class="zname"><span class="dot"></span>Hot-Humid</div><div class="cities">Chennai · Singapore · Miami · Lagos</div><p class="concern"><b>Challenge:</b> rejecting heat while managing moisture, mould, and ventilation.</p></div>
-      </div>
-      <div class="zrow" style="--zc:var(--zone-hot-dry)">
-        <div><div class="zname"><span class="dot"></span>Hot-Dry</div><div class="cities">Jaipur · Phoenix · Cairo · Alice Springs</div><p class="concern"><b>Challenge:</b> daytime heat and dust; thermal mass and shading do the heavy lifting.</p></div>
-      </div>
-      <div class="zrow" style="--zc:var(--zone-temperate)">
-        <div><div class="zname"><span class="dot"></span>Temperate</div><div class="cities">London · Melbourne · Vancouver · Tokyo</div><p class="concern"><b>Challenge:</b> mixed seasons; balancing heating, cooling, and fresh air year-round.</p></div>
-      </div>
-      <div class="zrow" style="--zc:var(--zone-cold)">
-        <div><div class="zname"><span class="dot"></span>Cold / Subarctic</div><div class="cities">Halifax · Toronto · Oslo · Harbin</div><p class="concern"><b>Challenge:</b> retaining heat and avoiding condensation in a tight, well-insulated shell.</p></div>
-      </div>
-      <div class="zrow" style="--zc:var(--zone-high-altitude)">
-        <div><div class="zname"><span class="dot"></span>High Altitude</div><div class="cities">Leh · La Paz · Bogotá · Lhasa</div><p class="concern"><b>Challenge:</b> intense sun, cold nights, thin air; thermal mass and solar gain together.</p></div>
-      </div>
-      <div class="zrow" style="--zc:var(--zone-mixed)">
-        <div><div class="zname"><span class="dot"></span>Mixed / Composite</div><div class="cities">Delhi · Beijing · Madrid · Kabul</div><p class="concern"><b>Challenge:</b> hot summers and cold winters; strategies must flex across both.</p></div>
-      </div>
+    <div class="climate-house" id="house"></div>
+    <div class="allcities">
+      <h3>Where each zone occurs</h3>
+      <div class="world-map" id="map"></div>
+      <p class="more"><a class="btn btn-primary" href="zone-finder.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>Find your city</a></p>
     </div>
   </section>
 </div>
@@ -276,21 +272,20 @@
   <div class="wrap">
     <section class="band" id="chapters">
       <div class="sec-head">
-        <span class="eyebrow">The guide · eight chapters</span>
-        <h2>Everything circles back to one thing: your home.</h2>
-        <p>Read start to finish, or jump to the chapter that matches the decision in front of you.</p>
+        <span class="eyebrow">The guide · seven chapters</span>
+        <h2>What the guide covers</h2>
+        <p>You can read it from start to finish, or go straight to the chapter you need. Traditional building methods are explained throughout, under the heading Wisdom from the Past.</p>
       </div>
       <div class="chap-grid">
-        <img src="../assets/illustrations/wheel-eight-chapter.jpg" alt="Eight-chapter wheel centred on your home">
+        <img src="../assets/illustrations/wheel-eight-chapter.jpg" alt="The topics of the guide arranged around your home">
         <ol class="chaplist">
-          <li><div><b>Why buildings matter</b><span>The 37% problem, in plain terms</span></div></li>
+          <li><div><b>Why buildings matter</b><span>The 37% of emissions that come from buildings</span></div></li>
           <li><div><b>Energy &amp; the envelope</b><span>Reduce demand before adding systems</span></div></li>
           <li><div><b>Materials &amp; carbon</b><span>Low-carbon choices that last</span></div></li>
           <li><div><b>Water conservation</b><span>Fixtures, rainwater, greywater reuse</span></div></li>
           <li><div><b>Health &amp; comfort</b><span>Air, daylight, and thermal comfort</span></div></li>
           <li><div><b>Resilience &amp; cost</b><span>Flooding, heat, and the financial ladder</span></div></li>
-          <li><div><b>Wisdom from the past</b><span>Vernacular intelligence, modern physics</span></div></li>
-          <li><div><b>Quick Wins checklist</b><span>Costed, testable actions to start today</span></div></li>
+          <li><div><b>Quick Wins checklist</b><span>Small steps that you can start today</span></div></li>
         </ol>
       </div>
     </section>
@@ -302,21 +297,21 @@
   <section class="band" id="read">
     <div class="sec-head">
       <span class="eyebrow">Wisdom from the past</span>
-      <h2>Centuries of climate intelligence, explained as physics.</h2>
-      <p>BGMS treats vernacular building as substantive knowledge: naming the tradition, explaining how it works, and drawing the equivalence to modern practice.</p>
+      <h2>Traditional methods, and why they work</h2>
+      <p>Long before electricity, people built homes that stayed warm in Ladakh and shaded in Rajasthan, using what was available nearby. The guide names each tradition, explains how it works, and shows its modern equivalent.</p>
     </div>
     <div class="wisdom-grid">
       <div class="wcard">
         <img src="../assets/illustrations/jaali-venturi.jpg" alt="Jaali screen shading a room while letting air through">
-        <div class="b"><h4>Rajasthani jaali</h4><p>The perforated stone screen blocks much of the direct sun while still letting air and soft light through. Less sun means less heat indoors, moving air helps people feel cooler, and cool night air can flush out the day's warmth. Hot-dry, refined over four centuries.</p></div>
+        <div class="b"><h4>Rajasthani jaali</h4><p>The perforated stone screen blocks much of the direct sun while still letting air and soft light through. Less sun means less heat indoors, moving air helps people feel cooler, and cool night air can flush out the day's warmth. It suits hot-dry climates.</p></div>
       </div>
       <div class="wcard">
         <img src="../assets/illustrations/thermal-mass-house.jpg" alt="Thick-wall thermal mass house">
-        <div class="b"><h4>Himalayan thermal mass</h4><p>Thick earth and stone walls, the logic of Kath-Kuni and Ladakhi homes, store the day's warmth and release it through cold high-altitude nights.</p></div>
+        <div class="b"><h4>Himalayan thermal mass</h4><p>Thick earth and stone walls, as in Kath-Kuni and Ladakhi homes, store the warmth of the day and release it slowly through the cold night.</p></div>
       </div>
       <div class="wcard">
         <img src="../assets/illustrations/badgir-windcatcher.jpg" alt="Wind catcher airflow">
-        <div class="b"><h4>Courtyards &amp; wind-catchers</h4><p>North African courtyards and Persian badgirs move air without power, pulling cool night air down and venting heat by day.</p></div>
+        <div class="b"><h4>Courtyards &amp; wind-catchers</h4><p>North African courtyards and Persian badgirs move air without any power. They draw cool air down at night and let hot air out by day.</p></div>
       </div>
     </div>
   </section>
@@ -326,7 +321,7 @@
 <div class="band-alt">
   <div class="wrap">
     <section class="band">
-      <div class="sec-head"><span class="eyebrow">How a page reads</span><h2>One figure. One plain sentence. One action.</h2></div>
+      <div class="sec-head"><span class="eyebrow">What to expect</span><h2>A sample from the guide</h2></div>
       <div class="sample">
         <div class="keynum">
           <span class="eyebrow">Key Number</span>
@@ -335,7 +330,7 @@
           <span class="src">Source: UN Global Status Report for Buildings &amp; Construction (2023)</span>
         </div>
         <div class="callout">
-          <span class="ic"><svg data-l="lightbulb"></svg></span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg></span>
           <div>
             <h4>Quick Win</h4>
             <p>Buy a CO₂ meter <span class="cost">(~$30–80)</span>. Leave it in your bedroom for a week. If readings regularly pass <strong>1,000 ppm</strong> with the door shut, that room needs ventilation.</p>
@@ -351,34 +346,44 @@
   <section class="band" id="tools">
     <div class="sec-head">
       <span class="eyebrow">Free interactive tools</span>
-      <h2>Companion calculators, open to everyone.</h2>
-      <p>Built alongside the guide, with no sign-up and no paywall. They run in your browser at angiras.co/bgms.</p>
+      <h2>Free tools to use with the guide</h2>
+      <p>There is no sign-up and no fee. The tools run in your browser, and what you type is not stored.</p>
     </div>
     <div class="tools">
-      <a class="tool" href="https://angiras.co/bgms/zone-finder.html" target="_blank" rel="noopener">
-        <div class="ic" style="background:var(--zone-hot-dry)"><svg data-l="compass"></svg></div>
+      <a class="tool" href="zone-finder.html">
+        <div class="ic" style="background:var(--zone-hot-dry)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg></div>
         <h4>Zone Finder</h4>
-        <p>Enter your city and get your climate zone, with the comfort challenge to design for.</p>
+        <p>Type your city to see its climate zone, a house that suits it, and first steps by budget. Indian cities have extra notes.</p>
         <span class="go">Open tool →</span>
       </a>
-      <a class="tool" href="https://angiras.co/bgms/measure-picker.html" target="_blank" rel="noopener">
-        <div class="ic" style="background:var(--forest-700)"><svg data-l="list-checks"></svg></div>
+      <a class="tool" href="measure-picker.html">
+        <div class="ic" style="background:var(--forest-700)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg></div>
         <h4>Measure Picker</h4>
         <p>Filter measures by budget, effort, and zone to build a shortlist that fits your home.</p>
         <span class="go">Open tool →</span>
       </a>
-      <a class="tool" href="https://angiras.co/bgms/payback-calculator.html" target="_blank" rel="noopener">
-        <div class="ic" style="background:var(--teal-600)"><svg data-l="line-chart"></svg></div>
+      <a class="tool" href="payback-calculator.html">
+        <div class="ic" style="background:var(--teal-600)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></svg></div>
         <h4>Payback Calculator</h4>
         <p>Estimate how quickly an upgrade pays for itself from the savings it returns.</p>
         <span class="go">Open tool →</span>
       </a>
-      <a class="tool" href="https://angiras.co/bgms/rainwater-tank.html" target="_blank" rel="noopener">
-        <div class="ic" style="background:var(--zone-cold)"><svg data-l="droplets"></svg></div>
+      <a class="tool" href="rainwater-tank.html">
+        <div class="ic" style="background:var(--zone-cold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /> <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></svg></div>
         <h4>Rainwater Tank</h4>
-        <p>Size a rainwater tank for your roof area, rainfall, and household demand.</p>
+        <p>Size a tank from your roof, rainfall and dry season, with the formula in India's rainwater codes.</p>
         <span class="go">Open tool →</span>
       </a>
+    </div>
+    <div class="news">
+      <h3>New in December 2026</h3>
+      <ul>
+        <li><b>Climate houses.</b> Six animated drawings show what each climate asks of a building, by day, by night and by season.</li>
+        <li><b>Notes for Indian homes.</b> Type an Indian city in the Zone Finder to see what India's home energy code suggests for it.</li>
+        <li><b>City map.</b> Every city in the Zone Finder, plotted and coloured by zone.</li>
+        <li><b>Rainwater tool.</b> It now takes off 20% for evaporation, spillage and the first dirty flush, and cites IS 15797 and IS 14961.</li>
+      </ul>
+      <p>The guide itself is Version 1.1, June 2026. Changes to the tools are recorded in the <a href="BGMS_Research_Log_v4.xlsx">research log</a>.</p>
     </div>
   </section>
 </div>
@@ -387,13 +392,13 @@
 <div class="band-alt">
   <div class="wrap">
     <section class="band">
-      <div class="sec-head"><span class="eyebrow">Why you can trust it</span><h2>Rigour you can check, in language you can use.</h2></div>
+      <div class="sec-head"><span class="eyebrow">Sources and method</span><h2>How the guide was researched</h2></div>
       <div class="cred">
         <ul>
-          <li><span class="ic"><svg data-l="shield-check"></svg></span><div><b>Tiered sourcing.</b> Every figure traces to a Tier 1 (peer-reviewed, official standards and bodies) or Tier 2 (reputable industry) source, never an unsourced number.</div></li>
-          <li><span class="ic"><svg data-l="file-search"></svg></span><div><b>A <a href="BGMS_Research_Log_v4.xlsx" style="color:var(--forest-700)">public research log</a>.</b> The evidence behind the guide is documented and open, so claims can be traced and challenged.</div></li>
-          <li><span class="ic"><svg data-l="globe-2"></svg></span><div><b>Certification-agnostic.</b> BGMS leads with cost and climate, not a single rating system. The fundamentals apply under LEED, WELL, EDGE, or none.</div></li>
-          <li><span class="ic"><svg data-l="heart-handshake"></svg></span><div><b>Open access, freely shared.</b> Released under Creative Commons so educators and communities can use and distribute it.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><div><b>Tiered sourcing.</b> Figures in the guide come from Tier 1 sources (peer-reviewed papers, official standards and bodies) or Tier 2 sources (reputable industry). A few source details for the website tools are still being confirmed, and the research log marks them.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <circle cx="11.5" cy="14.5" r="2.5" /> <path d="M13.3 16.3 15 18" /></svg></span><div><b>A <a href="BGMS_Research_Log_v4.xlsx" style="color:var(--forest-700)">public research log</a>.</b> The evidence behind the guide is documented and open, so that you can check any claim for yourself.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" /> <path d="M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" /> <path d="M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" /> <circle cx="12" cy="12" r="10" /></svg></span><div><b>No single rating system.</b> The guide starts from cost and climate. The same basics apply whether you follow LEED, WELL, EDGE or no rating system.</div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg></span><div><b>Open access, freely shared.</b> It is released under Creative Commons, so educators and communities can use it and share it.</div></li>
         </ul>
         <div class="license">
           <h4>Cite &amp; reuse</h4>
@@ -403,6 +408,17 @@
       </div>
     </section>
   </div>
+</div>
+
+<!-- WORK WITH THE AUTHOR -->
+<div class="wrap">
+  <section class="band hire">
+    <div>
+      <h2>Do you have a project in mind?</h2>
+      <p>I am Pradeep Angiras, the author of this guide. If you need design advice, certification support, a carbon review or a workshop, I take on projects in India and worldwide.</p>
+    </div>
+    <a class="btn btn-primary" href="../index.html#contact">Discuss a project</a>
+  </section>
 </div>
 
 <!-- FOOTER -->
@@ -422,13 +438,12 @@
   </div>
 </footer>
 
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="assets/cities.js"></script>
+<script src="assets/climate-house.js"></script>
+<script src="assets/world-map.js"></script>
 <script>
-  document.querySelectorAll('svg[data-l]').forEach(el => {
-    const i = document.createElement('i'); i.setAttribute('data-lucide', el.getAttribute('data-l'));
-    el.replaceWith(i);
-  });
-  if (window.lucide) window.lucide.createIcons();
+  var map, house = ClimateHouse(document.getElementById('house'), { link: 'zone-finder.html' });
+  map = WorldMap(document.getElementById('map'), {});
 </script>
 </body>
 </html>

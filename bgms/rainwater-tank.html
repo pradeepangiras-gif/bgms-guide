@@ -8,11 +8,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rainwater Tank Sizer — Building Green, Made Simple</title>
+<title>Rainwater Tank Sizer · Building Green, Made Simple</title>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="kXKBbCIg+BvkpT/Gok5ndg" async></script>
-<meta name="description" content="Work out what size rainwater tank your home actually needs, from your roof, your rainfall, and your dry season — with an honest read on whether you are supply-limited or demand-limited, using the method behind the current rainwater standard.">
-<meta property="og:title" content="Rainwater Tank Sizer — Building Green, Made Simple">
-<meta property="og:description" content="What size rainwater tank does your home need? Enter your roof, rainfall, and dry season for an evidence-based estimate, with the honest catch most calculators leave out.">
+<meta name="description" content="Work out what size rainwater tank your home actually needs, from your roof, your rainfall, and your dry season. It shows whether you are supply-limited or demand-limited, using the method behind the current rainwater standard.">
+<meta property="og:title" content="Rainwater Tank Sizer · Building Green, Made Simple">
+<meta property="og:description" content="What size rainwater tank does your home need? Enter your roof, rainfall, and dry season to get an estimate in litres or gallons.">
 <meta property="og:url" content="https://angiras.co/bgms/rainwater-tank.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://angiras.co/bgms/assets/bgms-share.png">
@@ -62,20 +62,21 @@
       <a href="measure-picker.html">Measure Picker</a>
       <a href="payback-calculator.html">Payback Calculator</a>
       <a href="rainwater-tank.html" aria-current="page">Rainwater Tank</a>
+      <a href="../index.html">Angiras &amp; Co.</a>
     </nav>
   </div>
 </header>
 
 <main class="calc">
-  <p class="kicker">Free tool · works offline · no tracking, no account</p>
-  <h1>More rain does not mean a bigger tank.<br>This page shows you why.</h1>
-  <p class="lede">Most tank calculators ask only how much water lands on your roof. That is the easy half. The size of the tank you actually need is set by something else: how long you go between useful rains. A home in a wet climate with a short dry spell needs a small tank. A home in a dry climate with a long dry season needs a much larger one, and may still never fill it. This tool works the harder half, using the dry-period method behind the current rainwater standard, and tells you honestly which situation you are in.</p>
+  <p class="kicker">Free tool · No account · What you type is not stored</p>
+  <h1>More rain does not mean a bigger tank.<br>The dry season decides its size.</h1>
+  <p class="lede">In the summer of 2018, taps in most of Shimla, where I am based, ran only about once in eight days, and the city had to ask tourists not to come (<a href="https://www.worldbank.org/en/news/feature/2019/08/01/shimla-water-security">World Bank, 2019</a>). Stored water matters most in weeks like those. Thus the size of a rainwater tank depends mainly on how long you go without rain, and not only on how much rain falls on your roof. A home in a wet climate with a short dry spell needs a small tank. A home in a dry climate with a long dry season needs a much larger one, and may still never fill it. This tool uses the dry-period method behind the current rainwater standard, and tells you which of the two situations you are in.</p>
 
   <div class="unit-bar">
     <label for="units">Units:</label>
     <select id="units" aria-label="Measurement units" style="max-width:16rem">
-      <option value="metric">Metric — m², mm, litres</option>
-      <option value="imperial">Imperial — ft², inches, gallons</option>
+      <option value="metric">Metric: m², mm, litres</option>
+      <option value="imperial">Imperial: ft², inches, gallons</option>
     </select>
     <span class="note" style="margin:0">All maths runs in your browser. Nothing you enter is stored or sent anywhere.</span>
   </div>
@@ -89,7 +90,7 @@
     <label for="coverage">How much of the roof drains to the tank? <span class="hint">A tank on one side of a pitched roof collects only that side. Picking the whole roof when only half drains will overstate what you can collect.</span></label>
     <select id="coverage">
       <option value="0.5">One side of a pitched roof (tank on that side)</option>
-      <option value="1">Whole roof — flat, or all downpipes connected</option>
+      <option value="1">Whole roof (flat, or all downpipes connected)</option>
       <option value="0.3">One section or wing only</option>
     </select>
 
@@ -109,8 +110,8 @@
 
   <h2>② Your dry season</h2>
   <fieldset>
-    <legend>The number that decides the answer</legend>
-    <p class="note" style="margin-top:0">Pick the climate that fits you. For dry and seasonal climates this tool will not guess for you, because within those zones the dry season varies too much for one number to be honest. Enter your own where asked.</p>
+    <legend>The length of your dry season matters most</legend>
+    <p class="note" style="margin-top:0">Pick the climate that fits you. In dry and seasonal climates the dry season varies too much for one number to be reliable, so please enter your own where asked.</p>
     <div class="presets" role="group" aria-label="Climate zone">
       <button class="preset" data-zone="tm" data-dry="21">Temperate · even rainfall</button>
       <button class="preset" data-zone="hh" data-dry="45">Hot-humid · short dry spell</button>
@@ -138,7 +139,7 @@
     </div>
     <label for="garden-level" id="garden-wrap" hidden>Garden watering level <span class="hint">Garden demand peaks in the dry months, exactly when supply is lowest.</span></label>
     <select id="garden-level" hidden style="max-width:16rem">
-      <option value="20">Light — occasional (~20 L/day)</option>
+      <option value="20">Light, occasional (~20 L/day)</option>
       <option value="50" selected>Moderate (~50 L/day)</option>
       <option value="100">Heavy (~100 L/day)</option>
     </select>
@@ -148,15 +149,15 @@
   <div class="ceiling" id="ceiling" hidden aria-live="polite"></div>
 
   <h2>How this tool works it out</h2>
-  <p>Two forces set the answer. <strong>Supply</strong> is how much rain you can catch: roof area, the share that drains to the tank, your rainfall, and how much runs off the roof material. The tool then takes off 20%, because some water is always lost to evaporation, spillage and the first dirty flush. <strong>Demand</strong> is how much you draw each day. The tank exists to carry your demand across the gap between rains, so the dry season length is what drives its size.</p>
+  <p>Two things decide the size of the tank. <strong>Supply</strong> is how much rain you can catch: roof area, the share that drains to the tank, your rainfall, and how much runs off the roof material. The tool then takes off 20%, because some water is always lost to evaporation, spillage and the first dirty flush. <strong>Demand</strong> is how much you draw each day. The tank exists to carry your demand across the gap between rains, so the dry season length is what drives its size.</p>
   <div class="grid cols-2">
     <div class="card win">
       <h3>Demand-limited</h3>
-      <p>You collect more over the year than you use, so the only question is bridging the dry spell. The tank is sized to carry you through it, and a modest one usually does. Wetter climates land here.</p>
+      <p>You collect more over the year than you use, so the tank only has to cover the dry spell. A modest tank is usually enough. This is common in wetter climates.</p>
     </div>
     <div class="card number">
       <h3>Supply-limited</h3>
-      <p>You cannot catch enough over the year to meet your demand. Rainwater becomes a supplement, not a sole supply. A bigger tank past a point just sits empty. Drier climates land here, which is why the dry-climate answer is often "use less", not "store more".</p>
+      <p>You cannot catch enough over the year to meet your demand. Rainwater can then be a supplement but not your only supply, and beyond a point a bigger tank will stay empty. This is common in drier climates, where using less water often helps more than storing more.</p>
     </div>
   </div>
 
@@ -167,11 +168,16 @@
     <h3>The tank is only part of the system</h3>
     <p>A working setup also needs a first-flush diverter, a mesh screen against debris and mosquitoes, an overflow routed away from the foundation, and a base built for a full tank. Water weighs about one kilogram per litre, so a 5,000 L tank holds five tonnes.</p>
     <h3>Underground and buried tanks need an engineer</h3>
-    <p>A buried tank is pushed inward by soil and groundwater and outward by the water inside, and those pressures do not stay balanced as it fills and empties. A half-full underground tank can carry real, uneven loads on its walls. That is a structural design question, not a sizing one. This tool gives a target volume. It cannot tell you wall thickness, bedding, or whether a site can take it.</p>
+    <p>A buried tank is pushed inward by soil and groundwater and outward by the water inside, and those pressures do not stay balanced as it fills and empties. A half-full underground tank can carry real, uneven loads on its walls. This is a matter of structural design. This tool gives only a target volume. It cannot tell you wall thickness, bedding, or whether a site can take it.</p>
     <h3>Method and code</h3>
     <p>This estimate uses the dry-period demand approach that underpins on-site rainwater sizing, consistent in principle with the current standard BS EN 16941-1:2024, and the constant-daily-demand simplification established by Fewkes (1999). India's two rainwater guidelines, IS 15797:2008 (clause 6.3) and IS 14961:2024 (clause 5.3.7), give the same basic formula: people × daily use × days without rain. It is a planning estimate, not certification of compliance with any of these standards or any local code. Codes and permit rules vary, and some places restrict or require rainwater systems. Verify locally before installing.</p>
     <p>The 20% loss comes from IS 14961:2024 (clause 5.3.2). It was written for hilly areas of India, and we use it everywhere as a cautious planning allowance. The older IS 15797:2008 is less cautious and counts 80 to 95% of the rain on the roof as available, so a clean, well-kept system may give you more than this tool shows.</p>
-    <p class="note">Chapter 4 of the guide carries the full water chapter, the vernacular cistern traditions this method quietly agrees with, and the greywater options that pair with it. <a href="https://doi.org/10.5281/zenodo.20365824">Read the guide (free PDF)</a>.</p>
+    <p class="note">Chapter 4 of the guide covers water in full, including traditional cisterns and greywater reuse. <a href="https://doi.org/10.5281/zenodo.20365824">Read the guide (free PDF)</a>.</p>
+  </div>
+  <div class="help">
+    <div><h2>Do you have a project in mind?</h2>
+    <p>I am Pradeep Angiras, the author of this guide. I take on design, certification and carbon projects in India and worldwide.</p></div>
+    <a class="btn primary" href="../index.html#contact">Discuss a project</a>
   </div>
 </main>
 
@@ -179,7 +185,7 @@
   <div class="inner">
     <p>Building Green, Made Simple · © 2026 Pradeep Angiras · CC BY-NC-ND 4.0 ·
        <a href="https://doi.org/10.5281/zenodo.20365824">DOI 10.5281/zenodo.20365824</a></p>
-    <p>This calculator is an educational decision aid, not engineering or financial advice. Rainfall, demand, and site conditions vary — verify locally before committing money or building anything. All arithmetic runs in your browser; nothing you enter is stored or sent anywhere.</p>
+    <p>This calculator is for education and is not engineering or financial advice. Rainfall, demand and site conditions vary, so please verify locally before you spend or build. All arithmetic runs in your browser; nothing you enter is stored or sent anywhere.</p>
   </div>
 </footer>
 
@@ -297,12 +303,12 @@
 
     /* efficiency fork, only when it meaningfully changes the picture */
     if (VtargetEff < Vtarget*0.9 && (supplyLimited || Vtarget > 3000)){
-      html += "<div class='eff'>With efficient fixtures and lighter garden use, the same household needs only about <strong>" + fmtVol(VtargetEff) + "</strong>. Often the cheapest way to a smaller tank is to use less water, not to store more.</div>";
+      html += "<div class='eff'>With efficient fixtures and lighter garden use, the same household needs only about <strong>" + fmtVol(VtargetEff) + "</strong>. Using less water is often the cheapest way to a smaller tank.</div>";
     }
 
     if (Td >= SHORT_WET) html += rechargeNote();
 
-    html += "<p class='verdict'>A planning band, not a single exact number: real tank sizing depends on how your rain is spread through the year, which varies even within a climate. Size toward the upper figure for more security, the lower for less cost and footprint.</p>";
+    html += "<p class='verdict'>This is a range for planning. The exact size depends on how your rain is spread through the year, which varies even within a climate. Choose closer to the upper figure for more security, or the lower figure to save cost and space.</p>";
 
     box.innerHTML = html;
     box.hidden = false;

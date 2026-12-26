@@ -8,19 +8,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Climate-Zone Measure Picker — Building Green, Made Simple</title>
+<title>Climate-Zone Measure Picker · Building Green, Made Simple</title>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="kXKBbCIg+BvkpT/Gok5ndg" async></script>
-<meta name="description" content="Filter every measure in the BGMS guide by climate zone, budget band, and skill level — with payback bands, decision horizons, and honest climate caveats.">
-<meta property="og:title" content="Climate Zone Finder — Building Green, Made Simple">
-<meta property="og:description" content="Type your city and get your BGMS climate zone with the green building strategies that actually fit it — by budget band.">
-<meta property="og:url" content="https://angiras.co/bgms/assets/bgms-share.png">
+<meta name="description" content="Filter every measure in the BGMS guide by climate zone, budget and skill level, with payback ranges and climate caveats.">
+<meta property="og:title" content="Measure Picker · Building Green, Made Simple">
+<meta property="og:description" content="Filter every measure in the BGMS guide by climate zone, budget and skill level, with payback ranges and climate caveats.">
+<meta property="og:url" content="https://angiras.co/bgms/measure-picker.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://angiras.co/assets/bgms-share.png">
+<meta property="og:image" content="https://angiras.co/bgms/assets/bgms-share.png">
 <meta name="twitter:image" content="https://angiras.co/bgms/assets/bgms-share.png">
 <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/bgms.css">
+<link rel="stylesheet" href="assets/climate-visuals.css">
 <style>
   .filters { display:grid; gap:0.9rem; margin:1.4rem 0; }
   @media (min-width: 720px) { .filters { grid-template-columns: repeat(3, 1fr); } }
@@ -44,16 +45,17 @@
       <a href="index.html">The Guide</a>
       <a href="zone-finder.html">Find Your Zone</a>
       <a href="measure-picker.html" aria-current="page">Measure Picker</a>
-      <a href="payback-calculator.html" aria-current="page">Payback Calculator</a>
+      <a href="payback-calculator.html">Payback Calculator</a>
       <a href="rainwater-tank.html">Rainwater Tank</a>
+      <a href="../index.html">Angiras &amp; Co.</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <p class="kicker">Free tool · Economy → Ease → Climate fit, in that order</p>
+  <p class="kicker">Free tool · No account · What you choose is not stored</p>
   <h1>Climate-Zone Measure Picker</h1>
-  <p class="lede">Every measure from the guide, filtered three ways. Costs are shown as <strong>bands, not prices</strong> — real prices vary too much by country to be honest at the global level. Payback ranges appear only where a verified source supports them. Everything else says "verify locally," because it's true.</p>
+  <p class="lede">Choose your climate, your budget and your skill level to see which measures from the guide suit you. Costs are shown as <strong>ranges and not prices</strong>, because prices vary too much from one country to another. A payback period is given only where a reliable source supports it. Please check local prices before you spend.</p>
 
   <div class="filters">
     <div>
@@ -82,25 +84,36 @@
     </div>
   </div>
 
+  <section id="picture" hidden>
+    <h2>What this climate asks of a house</h2>
+    <div class="climate-house" id="house"></div>
+  </section>
+
   <div class="card number ladder">
-    <h3>How to read the money: payback periods for common investments</h3>
-    <p>LED lighting <strong>under 1 year</strong> · air sealing <strong>1–2 years</strong> · insulation <strong>2–3 years</strong> · heat pump <strong>4–6 years</strong> · solar PV <strong>6–10 years</strong>. After payback, savings continue for the remaining life of the measure — often 10–20+ years. Incentives, energy prices, and local conditions can shorten these. <em>Source: DOE Building America; NRCan. Specific values vary by location — verify locally.</em></p>
+    <h3>Payback periods for common measures</h3>
+    <p>LED lighting <strong>under 1 year</strong> · air sealing <strong>1–2 years</strong> · insulation <strong>2–3 years</strong> · heat pump <strong>4–6 years</strong> · solar PV <strong>6–10 years</strong>. After payback, the savings continue for the remaining life of the measure, often 10–20+ years. Incentives, energy prices, and local conditions can shorten these. <em>Source: DOE Building America; NRCan. Values vary by location, so please verify locally.</em></p>
   </div>
 
   <p class="count" id="count"></p>
   <section id="list" aria-live="polite"></section>
+  <div class="help">
+    <div><h2>Do you have a project in mind?</h2>
+    <p>I am Pradeep Angiras, the author of this guide. I take on design, certification and carbon projects in India and worldwide.</p></div>
+    <a class="btn primary" href="../index.html#contact">Discuss a project</a>
+  </div>
 </main>
 
 <footer class="site">
   <div class="inner">
     <p>Building Green, Made Simple · © 2026 Pradeep Angiras · CC BY-NC-ND 4.0 ·
        <a href="https://doi.org/10.5281/zenodo.20365824">Read the full guide (DOI 10.5281/zenodo.20365824)</a></p>
-    <p>Educational decision aid, not engineering or financial advice. Cost bands and payback ranges are indicative global figures from the guide's verified sources; codes, prices, and incentives are local — always verify before spending.</p>
+    <p>This tool is for education and is not engineering or financial advice. Cost bands and payback ranges are indicative global figures from the guide's verified sources; codes, prices and incentives are local, so please verify them before you spend.</p>
   </div>
 </footer>
 
 <script src="assets/zones.js"></script>
 <script src="assets/measures.js"></script>
+<script src="assets/climate-house.js"></script>
 <script>
 (function () {
   if (typeof BGMS_ZONES === "undefined" || typeof BGMS_MEASURES === "undefined") {
@@ -127,7 +140,14 @@
     return fit + against;
   }
 
+  const picture = document.getElementById("picture");
+  const house = ClimateHouse(document.getElementById("house"), { onChange: k => { fZone.value = k; render(); } });
+  let drawn = "";
+
   function render() {
+    picture.hidden = !fZone.value;
+    if (fZone.value && fZone.value !== drawn) house.show(fZone.value);
+    drawn = fZone.value;
     const zone = fZone.value, cost = fCost.value, ease = fEase.value;
     let items = BGMS_MEASURES.slice();
     if (zone) items = items.filter(m => m.zones.includes(zone));
@@ -141,7 +161,7 @@
       : "";
 
     if (!items.length) {
-      list.innerHTML = `<div class="card"><p>No measure clears all three filters here — and that's the honest answer, not a gap in the tool. Widen one filter, or read the ${zone ? BGMS_ZONES[zone].name : "relevant"} chapter sections for context: <a href="https://doi.org/10.5281/zenodo.20365825">the guide is free</a>.</p></div>`;
+      list.innerHTML = `<div class="card"><p>No measure in the guide meets all three of your choices. Try changing one of them, or read the ${zone ? BGMS_ZONES[zone].name : "relevant"} sections of the guide: <a href="https://doi.org/10.5281/zenodo.20365824">the guide is free</a>.</p></div>`;
       return;
     }
 
@@ -158,7 +178,7 @@
           <span class="tag" style="background:#fff;border:1px solid var(--rule);">Guide Ch ${m.ch}</span>
         </div>
         <div class="badge-row">${zoneChips(m)}</div>
-        <p>${flaggedHere ? `<span class="flagnote">Flagged against your zone — read why before spending:</span> ` : ""}${m.caveat}</p>
+        <p>${flaggedHere ? `<span class="flagnote">Not recommended for your zone. Please read why before spending:</span> ` : ""}${m.caveat}</p>
         ${m.finance ? `<div class="finance"><strong>Money note:</strong> ${m.finance}</div>` : ""}
         <p class="src">Source: ${m.src}</p>
       </article>`;

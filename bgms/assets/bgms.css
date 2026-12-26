@@ -14,13 +14,13 @@
   --paper: #FFFFFF;
   --rule: #D8D2C4;
 
-  /* Six-zone sidebar system from the print guide */
-  --zone-hh: #2D5A27;
-  --zone-hd: #B05A1A;
-  --zone-tm: #7FB069;
-  --zone-co: #8A8680;
-  --zone-ha: #2B2B2B;
-  --zone-mx: #A9C68C;
+  /* Zone colours: the same six on the guide page, the city map and the climate houses */
+  --zone-hh: #1C6E7E;
+  --zone-hd: #C0492A;
+  --zone-tm: #14441E;
+  --zone-co: #1E3A6E;
+  --zone-ha: #9C6B1F;
+  --zone-mx: #6F4F94;
 
   --font-head: "Montserrat", "Segoe UI", system-ui, sans-serif;
   --font-body: "Source Sans 3", Calibri, "Segoe UI", system-ui, sans-serif;
@@ -61,7 +61,7 @@ header.site {
   padding: 0.9rem 1.2rem;
 }
 header.site .inner {
-  max-width: 980px; margin: 0 auto;
+  max-width: 1120px; margin: 0 auto;
   display: flex; align-items: baseline; gap: 1.2rem; flex-wrap: wrap;
 }
 .brand {
@@ -72,7 +72,7 @@ header.site .inner {
 .brand em { font-style: normal; color: var(--terracotta); }
 nav.site a {
   font-family: var(--font-head); font-size: 0.85rem; font-weight: 600;
-  color: var(--charcoal); text-decoration: none; margin-right: 1.1rem;
+  color: var(--charcoal); text-decoration: none; margin-right: 1rem; white-space: nowrap; display: inline-block; padding: .15rem 0;
 }
 nav.site a:hover, nav.site a[aria-current="page"] { color: var(--terracotta); }
 
@@ -120,10 +120,10 @@ a:hover { color: var(--terracotta); }
 }
 .chip.hh { background: var(--zone-hh); }
 .chip.hd { background: var(--zone-hd); }
-.chip.tm { background: var(--zone-tm); color: var(--forest-deep); }
+.chip.tm { background: var(--zone-tm); }
 .chip.co { background: var(--zone-co); }
 .chip.ha { background: var(--zone-ha); }
-.chip.mx { background: var(--zone-mx); color: var(--forest-deep); }
+.chip.mx { background: var(--zone-mx); }
 .chip.ghost { background: var(--cream); color: var(--stone); border: 1px solid var(--rule); }
 
 /* Cards & callouts (echo the print callout system) */
@@ -165,3 +165,8 @@ footer.site a { color: var(--forest); }
 }
 .tag.pay { background: #F3E3D3; color: var(--terracotta); }
 .tag.fin { background: #EFEFEF; color: var(--charcoal); }
+
+/* Work with the author: closes every tool page */
+.help { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-top: 3.2rem; padding: 1.5rem 1.6rem; background: var(--forest-deep); border-radius: 12px; }
+.help h2 { color: #fff; margin: 0 0 .3rem; } .help p { color: #DDE8D8; margin: 0; max-width: 34rem; }
+.help .btn.primary { background: #C0562B; border-color: #C0562B; } .help .btn.primary:hover { background: #9F3E1F; border-color: #9F3E1F; }

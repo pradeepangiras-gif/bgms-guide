@@ -8,11 +8,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Climate Zone Finder — Building Green, Made Simple</title>
+<title>Climate Zone Finder · Building Green, Made Simple</title>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="kXKBbCIg+BvkpT/Gok5ndg" async></script>
-<meta name="description" content="Type your city and get your BGMS climate zone with the green building strategies that actually fit it — by budget band.">
-<meta property="og:title" content="Climate Zone Finder — Building Green, Made Simple">
-<meta property="og:description" content="Type your city and get your BGMS climate zone with the green building strategies that actually fit it — by budget band.">
+<meta name="description" content="Type your city to see its climate zone, an animated house that suits it, and green building steps by budget. 500+ cities.">
+<meta property="og:title" content="Climate Zone Finder · Building Green, Made Simple">
+<meta property="og:description" content="Type your city to see its climate zone, an animated house that suits it, and green building steps by budget. 500+ cities.">
 <meta property="og:url" content="https://angiras.co/bgms/zone-finder.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://angiras.co/bgms/assets/bgms-share.png">
@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/bgms.css">
+<link rel="stylesheet" href="assets/climate-visuals.css">
 <style>
   .finder { max-width: 36rem; }
   .suggest { list-style: none; margin: 0.3rem 0 0; padding: 0; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
@@ -30,10 +31,10 @@
   #result { margin-top: 1.6rem; }
   .zone-head { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; }
   .zone-head h2 { margin: 0; }
-  .manual { margin-top: 2.2rem; }
-  .manual .chips { display:flex; gap:0.5rem; flex-wrap:wrap; }
-  .manual button { border:1px solid var(--rule); background:var(--cream); border-radius:999px; padding:0.35rem 0.9rem; font-family:var(--font-head); font-weight:700; font-size:0.85rem; cursor:pointer; }
-  .manual button:hover { background: var(--leaf-tint); }
+  #picture { scroll-margin-top: 12px; }
+  #india { margin-top: 2.2rem; } #india .grid { gap: 1rem; } #india .card { margin: 0; padding: 1.2rem 1.3rem; } #india .openable { margin: 1rem 0; }
+  #india .card h3 { margin: 0 0 .4rem; } #india .card p { margin: 0 0 .6rem; } #india .src { font-size: .85rem; color: #6B6660; margin: 0; }
+  #india label { display: block; font-weight: 600; font-size: .95rem; } #india input { width: 9rem; margin: .3rem 0 .7rem; padding: .6rem .8rem; font: inherit; border: 2px solid var(--forest); border-radius: 6px; background: #fff; }
 </style>
 </head>
 <body>
@@ -45,31 +46,44 @@
       <a href="index.html">The Guide</a>
       <a href="zone-finder.html" aria-current="page">Find Your Zone</a>
       <a href="measure-picker.html">Measure Picker</a>
-      <a href="payback-calculator.html" aria-current="page">Payback Calculator</a>
+      <a href="payback-calculator.html">Payback Calculator</a>
       <a href="rainwater-tank.html">Rainwater Tank</a>
+      <a href="../index.html">Angiras &amp; Co.</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <p class="kicker">Free tool · No tracking · Works offline</p>
+  <p class="kicker">Free tool · No account · What you type is not stored</p>
   <h1>Which climate zone are you building for?</h1>
-  <p class="lede">Most green building advice doesn't ask. Type your city — get your zone, its biggest risks, and the strategies that fit it, ranked by budget.</p>
+  <p class="lede">Most green building advice does not say which climate it is meant for. Type your city to see its climate zone, the kind of house that suits it, and what to do first within your budget.</p>
 
   <div class="finder">
     <label for="city" style="font-family:var(--font-head);font-weight:700;">Your city</label>
     <input type="text" id="city" placeholder="e.g. Jaipur, Lagos, Winnipeg…" autocomplete="off"
            role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
     <ul class="suggest" id="suggest" role="listbox" hidden></ul>
-    <p class="note" id="nomatch" hidden>That place is not in our lookup yet (518 cities across six climate zones are). Type the nearest major city with a similar climate to yours, or choose your zone directly below using the descriptions.</p>
+    <p class="note" id="nomatch" hidden>That place is not in our list of 500+ cities yet. Try the nearest large city with a similar climate, or pick your climate from the six below.</p>
   </div>
+
+  <section id="picture">
+    <h2 id="houseTitle">Or choose a climate</h2>
+    <div class="climate-house" id="house"></div>
+  </section>
+
+  <section id="india" hidden></section>
 
   <section id="result" aria-live="polite"></section>
 
-  <div class="manual">
-    <h2>Or choose your zone directly</h2>
-    <p class="note">Use the descriptions — your zone is about your climate's pattern, not your country's borders.</p>
-    <div class="chips" id="manualChips"></div>
+  <section>
+    <h2>Where your zone occurs</h2>
+    <div class="world-map" id="map"></div>
+  </section>
+
+  <div class="help">
+    <div><h2 id="helpTitle">Do you have a project in mind?</h2>
+    <p id="helpText">I am Pradeep Angiras, the author of this guide. I take on design, certification and carbon projects in India and worldwide.</p></div>
+    <a class="btn primary" id="helpLink" href="../index.html#contact">Discuss a project</a>
   </div>
 </main>
 
@@ -77,12 +91,15 @@
   <div class="inner">
     <p>Building Green, Made Simple · © 2026 Pradeep Angiras · CC BY-NC-ND 4.0 ·
        <a href="https://doi.org/10.5281/zenodo.20365824">Read the full guide (DOI 10.5281/zenodo.20365824)</a></p>
-    <p>Zone mapping is indicative, based on simplified Köppen-Geiger classification; boundaries are indicative. Microclimate, altitude, and urban heat can shift the answer — when in doubt, read two zones.</p>
+    <p>Zones are indicative, based on a simplified Köppen-Geiger classification. Microclimate, altitude and urban heat can shift the answer. When in doubt, read two zones.</p>
   </div>
 </footer>
 
 <script src="assets/zones.js"></script>
 <script src="assets/cities.js"></script>
+<script src="assets/climate-house.js"></script>
+<script src="assets/world-map.js"></script>
+<script src="assets/india.js"></script>
 <script>
 (function () {
   if (typeof BGMS_ZONES === "undefined" || typeof BGMS_CITIES === "undefined") {
@@ -94,16 +111,35 @@
   const list = document.getElementById("suggest");
   const nomatch = document.getElementById("nomatch");
   const result = document.getElementById("result");
-  const manual = document.getElementById("manualChips");
+  const title = document.getElementById("houseTitle");
+  const map = WorldMap(document.getElementById("map"), {});
+  const house = ClimateHouse(document.getElementById("house"), {
+    onChange: k => { input.value = ""; nomatch.hidden = true; title.textContent = "What this climate asks of a house"; showZone(k); personal(null); map.only(k); }
+  });
+
+  // Notes for Indian homes, and an invitation that names the city
+  const india = document.getElementById("india");
+  const help = ["helpTitle", "helpText", "helpLink"].map(id => document.getElementById(id));
+  const plain = [help[0].textContent, help[1].textContent];
+  function personal(entry) {
+    const home = entry && entry.country === "IN", city = entry && !entry.region;
+    if (home) IndiaNotes(india, entry.name, entry.zone, entry.lat); else { india.hidden = true; india.innerHTML = ""; }
+    help[0].textContent = city ? "Are you building in " + entry.name + "?" : plain[0];
+    help[1].textContent = home ? "I am Pradeep Angiras, the author of this guide. I am based in Shimla and work on design, certification and carbon projects across India, on site or online." : plain[1];
+    help[2].href = "../index.html" + (city ? "?city=" + encodeURIComponent(entry.name + (home ? ", India" : "")) : "") + "#contact";
+  }
 
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, "").trim();
 
   // Build search index: cities (+ aliases) and regions
   const index = [];
   BGMS_CITIES.forEach(c => {
-    const [name, country, zone, note, aliases] = c;
-    index.push({ key: norm(name), name, country, zone, note: note || "" });
-    (aliases || []).forEach(a => index.push({ key: norm(a), name, country, zone, note: note || "", alias: a }));
+    // One Visakhapatnam entry carries the name of a neighbourhood, so show the name people search for
+    const vizag = c[0] === "Rasapūdipalem";
+    const [spot, country, zone, note, aliases] = c, name = vizag ? "Visakhapatnam" : spot;
+    const base = { name, spot, country, zone, note: note || "", lat: c[5] };
+    index.push({ key: norm(name), ...base });
+    (vizag ? ["Vizag", spot] : aliases || []).forEach(a => index.push({ key: norm(a), ...base, alias: a }));
   });
   if (typeof BGMS_REGIONS !== "undefined") BGMS_REGIONS.forEach(r => {
     const [name, zone, note, aliases] = r;
@@ -139,8 +175,12 @@
   function choose(entry) {
     input.value = entry.name;
     list.hidden = true; nomatch.hidden = true;
+    title.textContent = "What " + entry.name + "'s climate asks of a house";
+    house.show(entry.zone, { city: entry.name });
     showZone(entry.zone, entry);
-    result.scrollIntoView({ behavior: "smooth", block: "start" });
+    personal(entry);
+    map.city(entry.spot || entry.name, entry.zone, entry.name);
+    document.getElementById("picture").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function showZone(code, entry) {
@@ -154,20 +194,20 @@
         <h2>${z.name}</h2>
       </div>
       ${cityLine}
-      <p class="note">Typical regions: ${z.regions} — e.g. ${z.examples}.</p>
+      <p class="note">Typical regions: ${z.regions}. For example: ${z.examples}.</p>
 
       <div class="card number">
         <h3>The zone's defining indoor-air problem</h3>
         <p>${z.ieq}</p>
       </div>
 
-      <h3>Start here — under $50, no trade skills</h3>
+      <h3>Start here: under $50, no trade skills</h3>
       <ul>${z.strategies.under50.map(s => `<li>${s}</li>`).join("")}</ul>
 
-      <h3>Next — $50–500, an afternoon or a tradesperson</h3>
+      <h3>Next: $50 to $500, an afternoon or a tradesperson</h3>
       <ul>${z.strategies.mid.map(s => `<li>${s}</li>`).join("")}</ul>
 
-      <h3>Bigger decisions — over $500, plan and finance</h3>
+      <h3>Bigger decisions: over $500, plan and finance</h3>
       <ul>${z.strategies.over500.map(s => `<li>${s}</li>`).join("")}</ul>
 
       <div class="card wisdom">
@@ -180,7 +220,7 @@
         <p>${z.watch}</p>
       </div>
 
-      <p><a class="btn primary" href="measure-picker.html?zone=${z.code}">See every measure for ${z.name} →</a>
+      <p style="display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn primary" href="measure-picker.html?zone=${z.code}">See every measure for ${z.name} →</a>
          <a class="btn" href="https://doi.org/10.5281/zenodo.20365824">Read the ${z.code} sections of the guide</a></p>
     `;
   }
@@ -201,18 +241,12 @@
     if (!list.contains(e.target) && e.target !== input) list.hidden = true;
   });
 
-  // Manual zone chips
-  Object.values(BGMS_ZONES).forEach(z => {
-    const b = document.createElement("button");
-    b.innerHTML = `<span class="chip ${z.cls}">${z.code}</span> ${z.name}`;
-    b.addEventListener("click", () => { showZone(z.code); result.scrollIntoView({ behavior: "smooth" }); });
-    manual.appendChild(b);
-  });
-
-  // Deep link: zone-finder.html?zone=HD
+  // Deep links: zone-finder.html?zone=HD or zone-finder.html?city=Jaipur
   const params = new URLSearchParams(location.search);
   const pz = (params.get("zone") || "").toUpperCase();
-  if (BGMS_ZONES[pz]) showZone(pz);
+  if (BGMS_ZONES[pz]) { title.textContent = "What this climate asks of a house"; house.show(pz); showZone(pz); map.only(pz); }
+  const pc = matches(norm(params.get("city") || ""));
+  if (pc.length) choose(pc[0]);
 })();
 </script>
 </body>

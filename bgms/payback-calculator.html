@@ -8,12 +8,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payback Calculator — Building Green, Made Simple</title>
+<title>Payback Calculator · Building Green, Made Simple</title>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="kXKBbCIg+BvkpT/Gok5ndg" async></script>
-<meta name="description" content="Work out the payback period for any home energy or water measure, compare two appliances by lifetime cost, and sanity-check a solar quote — in your own currency, using the arithmetic from the Building Green, Made Simple guide.">
-<meta property="og:title" content="Climate Zone Finder — Building Green, Made Simple">
-<meta property="og:description" content="Type your city and get your BGMS climate zone with the green building strategies that actually fit it — by budget band.">
-<meta property="og:url" content="https://angiras.co/bgms/zone-finder.html">
+<meta name="description" content="Work out the payback period for any home energy or water measure, compare two appliances by lifetime cost, and check a solar quote in your own currency, using the arithmetic from the Building Green, Made Simple guide.">
+<meta property="og:title" content="Payback Calculator · Building Green, Made Simple">
+<meta property="og:description" content="Work out payback for a home measure, compare two appliances by lifetime cost, and sanity-check a solar quote, in your own currency.">
+<meta property="og:url" content="https://angiras.co/bgms/payback-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://angiras.co/bgms/assets/bgms-share.png">
 <meta name="twitter:image" content="https://angiras.co/bgms/assets/bgms-share.png">
@@ -36,7 +36,7 @@
 .result strong.big{font-family:Montserrat,system-ui,sans-serif;font-size:1.5rem;display:block;margin-bottom:.2rem}
 .result.warn{border-left-color:#b5651d;background:rgba(181,101,29,.07)}
 .verdict{font-size:.9rem;margin:.3rem 0 0}
-/* The second price tag — the page's one signature element */
+/* The second price tag: the page's one signature element */
 .tags{display:flex;gap:1.2rem;flex-wrap:wrap;margin:1.2rem 0}
 .pricetag{position:relative;flex:1 1 14rem;max-width:20rem;border:2px solid rgba(0,0,0,.55);border-radius:10px 28px 10px 10px;padding:1rem 1.1rem .9rem;background:#fff}
 .pricetag::before{content:"";position:absolute;top:.55rem;right:.6rem;width:.7rem;height:.7rem;border:2px solid rgba(0,0,0,.55);border-radius:50%;background:inherit}
@@ -61,43 +61,44 @@
       <a href="measure-picker.html">Measure Picker</a>
       <a href="payback-calculator.html" aria-current="page">Payback Calculator</a>
       <a href="rainwater-tank.html">Rainwater Tank</a>
+      <a href="../index.html">Angiras &amp; Co.</a>
     </nav>
   </div>
 </header>
 
 <main class="calc">
-  <p class="kicker">Free tool · works offline · no tracking, no account</p>
-  <h1>Every purchase has two price tags.<br>This page reads the second one.</h1>
-  <p class="lede">The first price tag is on the shelf. The second is what the thing costs to run for the rest of its life — and for anything that runs daily, the second tag is often the larger of the two. Three small calculators below, using the same arithmetic as Chapter 6 of the guide. The maths works in any currency.</p>
+  <p class="kicker">Free tool · No account · What you type is not stored</p>
+  <h1>What does it cost to buy,<br>and what does it cost to run?</h1>
+  <p class="lede">The price on the shelf is only one part of the cost. You also pay for the energy an appliance uses every year, and for anything that runs daily this is often the larger part. The three calculators below use the same arithmetic as Chapter 6 of the guide, and they work in any currency.</p>
 
   <div class="currency-bar">
     <label for="currency" style="margin:0;font-weight:600">Show results in:</label>
     <select id="currency" aria-label="Currency symbol">
-      <option value="$">$ — Dollar (US, CA, AU, SG…)</option>
-      <option value="₹">₹ — Indian Rupee</option>
-      <option value="€">€ — Euro</option>
-      <option value="£">£ — Pound Sterling</option>
-      <option value="₦">₦ — Nigerian Naira</option>
-      <option value="KSh">KSh — Kenyan Shilling</option>
-      <option value="R">R — South African Rand</option>
-      <option value="R$">R$ — Brazilian Real</option>
-      <option value="Rp">Rp — Indonesian Rupiah</option>
-      <option value="₱">₱ — Philippine Peso</option>
-      <option value="৳">৳ — Bangladeshi Taka</option>
-      <option value="Rs">Rs — Pakistani / Sri Lankan Rupee</option>
-      <option value="MX$">MX$ — Mexican Peso</option>
-      <option value="¥">¥ — Yen / Yuan</option>
+      <option value="$">$ · Dollar (US, CA, AU, SG…)</option>
+      <option value="₹">₹ · Indian Rupee</option>
+      <option value="€">€ · Euro</option>
+      <option value="£">£ · Pound Sterling</option>
+      <option value="₦">₦ · Nigerian Naira</option>
+      <option value="KSh">KSh · Kenyan Shilling</option>
+      <option value="R">R · South African Rand</option>
+      <option value="R$">R$ · Brazilian Real</option>
+      <option value="Rp">Rp · Indonesian Rupiah</option>
+      <option value="₱">₱ · Philippine Peso</option>
+      <option value="৳">৳ · Bangladeshi Taka</option>
+      <option value="Rs">Rs · Pakistani / Sri Lankan Rupee</option>
+      <option value="MX$">MX$ · Mexican Peso</option>
+      <option value="¥">¥ · Yen / Yuan</option>
     </select>
-    <span class="note" style="margin:0">A symbol, not a conversion — enter all amounts in one currency and the results come back in it.</span>
+    <span class="note" style="margin:0">This changes the symbol only. Enter all amounts in one currency, and the results will be in the same currency.</span>
   </div>
 
   <!-- ① Simple payback -->
   <h2>① Will this measure pay for itself?</h2>
-  <p>For any upgrade, divide what it costs by what it saves each year — that gives you the <strong>payback period</strong>, the time until the savings have covered the cost. Payback is a useful screen, but it is only half the picture: what matters is how the saving compares to the measure's whole life. A cheap measure that pays back in two years and lasts fifteen is clearly worth it. A larger one — a heat pump, solar, deep insulation — can carry a longer payback and still be the right call once you weigh its full lifespan, the comfort and resilience it buys, and the rising cost of the energy it offsets. Add the expected lifetime below and the calculator shows the net saving over the measure's life, not just the time to break even.</p>
+  <p>Divide what a measure costs by what it saves each year. This gives you the <strong>payback period</strong>, which is the time it takes for the savings to cover the cost. However, you should also compare it with how long the measure will last. A cheap measure that pays back in two years and lasts fifteen is clearly worth it. A larger one, such as a heat pump, solar or deep insulation, takes longer to pay back. It can still be the right choice when you consider its full life, the comfort and resilience it gives, and the cost of the energy it saves. If you add the expected lifetime below, the calculator also shows the net saving over that life.</p>
 
   <fieldset>
     <legend>Measure payback</legend>
-    <p class="note" style="margin-top:0">Example starting points from the guide — tap one, then replace with your own quote and bill:</p>
+    <p class="note" style="margin-top:0">Here are some examples from the guide. Choose one, then replace the numbers with your own quote and bill:</p>
     <div class="presets" role="group" aria-label="Example measures">
       <button class="preset" data-cost="30" data-save="60" data-life="15">LED bulb swap</button>
       <button class="preset" data-cost="15" data-save="80" data-life="10">Air sealing (caulk)</button>
@@ -109,29 +110,29 @@
     <input type="number" id="m-cost" min="0" step="any" inputmode="decimal" placeholder="e.g. 400">
     <label for="m-save">Saving per year on your bills <span class="hint">compare two bills, or use the % savings in the guide's chapter tables against your annual spend</span></label>
     <input type="number" id="m-save" min="0" step="any" inputmode="decimal" placeholder="e.g. 120">
-    <label for="m-life">Expected lifetime of the measure (years) <span class="hint">optional — insulation 30+, LED 15, heat pump 12–15</span></label>
+    <label for="m-life">Expected lifetime of the measure (years) <span class="hint">optional: insulation 30+, LED 15, heat pump 12–15</span></label>
     <input type="number" id="m-life" min="0" step="any" inputmode="decimal" placeholder="e.g. 30">
     <div class="result" id="m-result" hidden aria-live="polite"></div>
   </fieldset>
 
   <!-- ② Appliance comparison -->
   <h2>② Which appliance is cheaper to own?</h2>
-  <p>The energy label — ENERGY STAR, the EU A-to-G letter, India's BEE stars, the Energy Rating Label — is the second price tag printed on the box. Stars and letters are shortcuts; the number that matters is the same everywhere: <strong>kilowatt-hours per year</strong>. Find it on both labels and let the arithmetic decide.</p>
+  <p>Most appliances carry an energy label, such as ENERGY STAR, the EU A to G letter, India's BEE stars or the Energy Rating Label. Stars and letters are only a summary. The number you need is <strong>kilowatt-hours per year</strong>. Find it on both labels and enter it below.</p>
 
   <fieldset>
     <legend>Two appliances, total cost of ownership</legend>
-    <p class="note" style="margin-top:0">Prefilled with the guide's fridge example — replace every number with the two machines in front of you:</p>
+    <p class="note" style="margin-top:0">These are the numbers from the fridge example in the guide. Replace them with the two appliances you are comparing:</p>
     <div class="grid cols-2">
       <div>
-        <label for="a-price">Appliance A — shelf price</label>
+        <label for="a-price">Appliance A: price</label>
         <input type="number" id="a-price" min="0" step="any" inputmode="decimal" value="800">
-        <label for="a-kwh">Appliance A — kWh per year <span class="hint">from the energy label</span></label>
+        <label for="a-kwh">Appliance A: kWh per year <span class="hint">from the energy label</span></label>
         <input type="number" id="a-kwh" min="0" step="any" inputmode="decimal" value="250">
       </div>
       <div>
-        <label for="b-price">Appliance B — shelf price</label>
+        <label for="b-price">Appliance B: price</label>
         <input type="number" id="b-price" min="0" step="any" inputmode="decimal" value="600">
-        <label for="b-kwh">Appliance B — kWh per year</label>
+        <label for="b-kwh">Appliance B: kWh per year</label>
         <input type="number" id="b-kwh" min="0" step="any" inputmode="decimal" value="400">
       </div>
     </div>
@@ -142,13 +143,13 @@
 
     <div class="tags" id="tagrow" hidden>
       <div class="pricetag">
-        <div class="tagname">First price tag — shelf</div>
-        <div class="tagval" id="tag-shelf">—</div>
+        <div class="tagname">Price to buy</div>
+        <div class="tagval" id="tag-shelf">…</div>
         <div class="tagsub" id="tag-shelf-sub"></div>
       </div>
       <div class="pricetag second">
-        <div class="tagname">Second price tag — lifetime energy</div>
-        <div class="tagval" id="tag-life">—</div>
+        <div class="tagname">Energy over its life</div>
+        <div class="tagval" id="tag-life">…</div>
         <div class="tagsub" id="tag-life-sub"></div>
       </div>
     </div>
@@ -156,8 +157,8 @@
   </fieldset>
 
   <!-- ③ Solar first pass -->
-  <h2>③ Is the solar quote honest?</h2>
-  <p>Before any salesperson holds your attention, hold a first-pass number: <strong>system size (kW) × your region's specific yield (kWh per kW per year)</strong>. Specific yield runs from roughly 1,000 in cloudy high-latitude regions to 1,800+ in desert sun — the free <a href="https://globalsolaratlas.info/">Global Solar Atlas</a> gives the figure for your exact location. If an installer's promise runs far above this arithmetic, ask them to show their working. And remember the guide's order of operations: <em>seal, insulate, and shade first</em> — every kilowatt-hour you stop needing is panel you don't have to buy.</p>
+  <h2>③ Is the solar quote realistic?</h2>
+  <p>Before you speak to an installer, work out a rough figure yourself: <strong>system size (kW) × your region's specific yield (kWh per kW per year)</strong>. Specific yield runs from roughly 1,000 in cloudy high-latitude regions to 1,800+ in desert sun. The free <a href="https://globalsolaratlas.info/">Global Solar Atlas</a> gives the figure for your exact location. If an installer promises much more than this, ask them how they calculated it. The guide also recommends that you <em>seal, insulate and shade first</em>, because a home that needs less energy also needs fewer panels.</p>
 
   <fieldset>
     <legend>Solar payback, first pass</legend>
@@ -166,7 +167,7 @@
       <button class="preset" data-yield="1300">Temperate (~1,300)</button>
       <button class="preset" data-yield="1700">Hot &amp; sunny (~1,700)</button>
     </div>
-    <label for="s-kw">System size (kW) <span class="hint">from the quote — a typical home system is 3–6 kW</span></label>
+    <label for="s-kw">System size (kW) <span class="hint">from the quote; a typical home system is 3–6 kW</span></label>
     <input type="number" id="s-kw" min="0" step="any" inputmode="decimal" placeholder="e.g. 3">
     <label for="s-yield">Specific yield for your location (kWh/kW/year) <span class="hint">look it up on the Global Solar Atlas, or use a band above</span></label>
     <input type="number" id="s-yield" min="0" step="any" inputmode="decimal" placeholder="e.g. 1300">
@@ -189,17 +190,22 @@
     </div>
     <div class="card wisdom">
       <h3>Tier 3 · $500+</h3>
-      <p>Heat pumps, solar PV, deep retrofit — usually financed. Payback 5–15 years. Do the cheap tiers first: a tightened home needs a smaller, cheaper machine.</p>
+      <p>Heat pumps, solar PV, deep retrofit, usually financed. Payback 5–15 years. Complete the cheaper tiers first, because a well-sealed home needs a smaller and cheaper system.</p>
     </div>
   </div>
-  <p class="note">Chapter 6 of the guide carries the full financial ladder, the installer question lists for heat pumps and solar, and the appliance label systems by country. <a href="https://doi.org/10.5281/zenodo.20365824">Read the guide (free PDF)</a>.</p>
+  <p class="note">Chapter 6 of the guide has the full financial ladder, the installer question lists for heat pumps and solar, and the appliance label systems by country. <a href="https://doi.org/10.5281/zenodo.20365824">Read the guide (free PDF)</a>.</p>
+  <div class="help">
+    <div><h2>Do you have a project in mind?</h2>
+    <p>I am Pradeep Angiras, the author of this guide. I take on design, certification and carbon projects in India and worldwide.</p></div>
+    <a class="btn primary" href="../index.html#contact">Discuss a project</a>
+  </div>
 </main>
 
 <footer class="site">
   <div class="inner">
     <p>Building Green, Made Simple · © 2026 Pradeep Angiras · CC BY-NC-ND 4.0 ·
        <a href="https://doi.org/10.5281/zenodo.20365824">DOI 10.5281/zenodo.20365824</a></p>
-    <p>This calculator is an educational decision aid, not financial advice. Energy prices, incentives, and equipment lifetimes vary — verify locally before committing money. All arithmetic runs in your browser; nothing you enter is stored or sent anywhere.</p>
+    <p>This calculator is for education and is not financial advice. Energy prices, incentives and equipment lifetimes vary, so please verify locally before you spend. All arithmetic runs in your browser; nothing you enter is stored or sent anywhere.</p>
   </div>
 </footer>
 
@@ -210,12 +216,12 @@
   var $ = function(id){ return document.getElementById(id); };
 
   function fmt(n){
-    if (!isFinite(n)) return "—";
+    if (!isFinite(n)) return "n/a";
     var r = Math.abs(n) >= 100 ? Math.round(n) : Math.round(n*10)/10;
     return sym + r.toLocaleString();
   }
   function yrs(n){
-    if (!isFinite(n)) return "—";
+    if (!isFinite(n)) return "n/a";
     if (n < 1) return Math.round(n*12) + " months";
     return (Math.round(n*10)/10) + " years";
   }
@@ -231,7 +237,7 @@
     if (cost === null || save === null){ box.hidden = true; return; }
     if (save === 0){
       box.hidden = false; box.className = "result warn";
-      box.innerHTML = "<strong class='big'>No payback</strong>With zero annual saving this measure never recovers its cost. Check the saving estimate, or treat it as a comfort or resilience purchase rather than a financial one.";
+      box.innerHTML = "<strong class='big'>No payback</strong>With no annual saving, this measure cannot recover its cost. Please check your estimate. It may still be worth doing for comfort or resilience.";
       return;
     }
     var pb = cost / save;
@@ -239,18 +245,19 @@
     if (life !== null && life > 0){
       if (life <= pb){
         box.className = "result warn";
-        html += "It wears out around the time it pays back — net saving roughly zero. ";
-        html += "Worth doing only for comfort, resilience, or carbon reasons, not money.";
+        var short = cost - save * life;
+        html += short > 0 ? "It is likely to wear out before the savings cover its cost, leaving you about <strong>" + fmt(short) + "</strong> short. " : "It is likely to wear out just as it pays back, so the net saving is roughly zero. ";
+        html += "It is worth doing only for comfort, resilience or carbon reasons.";
       } else {
         box.className = "result";
         var net = save * (life - pb);
-        html += "Then it keeps saving <strong>" + fmt(save) + " a year</strong> for the remaining " + Math.round(life - pb) + " years — about <strong>" + fmt(net) + " net</strong> over its life.";
+        html += "After that it keeps saving <strong>" + fmt(save) + " a year</strong> for the remaining " + Math.round(life - pb) + " years. This comes to about <strong>" + fmt(net) + " net</strong> over its life.";
       }
     } else {
       box.className = "result";
-      html += "To judge this properly, add the expected lifetime above — payback alone doesn't tell you whether the measure earns its keep. As a screen: a short payback on a long-lived measure is a strong sign; a payback approaching the measure's own lifespan is a weak one.";
+      html += "Please add the expected lifetime above, because the payback period alone does not tell you whether the measure is worth it. A short payback on a measure that lasts long is a good sign. A payback close to the measure's own lifetime is not.";
     }
-    box.innerHTML = html + "<p class='verdict'>Payback = cost ÷ annual saving. It's a screening number, not the whole decision: lifespan, comfort, resilience, and future energy prices all weigh in — which is why long-lived measures like insulation or a heat pump can be worth a longer payback.</p>";
+    box.innerHTML = html + "<p class='verdict'>Payback = cost ÷ annual saving. Lifetime, comfort, resilience and future energy prices also matter. Thus long-lasting measures such as insulation or a heat pump can be worth a longer payback.</p>";
     box.hidden = false;
   }
 
@@ -266,14 +273,14 @@
     var diff = Math.abs(totalA - totalB);
     var show = cheaper === "A" ? {p:pa,l:lifeA} : {p:pb_,l:lifeB};
     $("tag-shelf").textContent = fmt(show.p);
-    $("tag-shelf-sub").textContent = "Appliance " + cheaper + ", at the till";
+    $("tag-shelf-sub").textContent = "Appliance " + cheaper + ", price today";
     $("tag-life").textContent = fmt(show.l);
     $("tag-life-sub").textContent = (cheaper==="A"?ka:kb) + " kWh/yr × " + sym + t + " × " + y + " years";
     row.hidden = false;
     box.className = "result";
     box.innerHTML = "<strong class='big'>Appliance " + cheaper + " is " + fmt(diff) + " cheaper to own</strong>"
-      + "Total cost of ownership over " + y + " years — A: <strong>" + fmt(totalA) + "</strong> (" + fmt(pa) + " shelf + " + fmt(lifeA) + " energy) · B: <strong>" + fmt(totalB) + "</strong> (" + fmt(pb_) + " shelf + " + fmt(lifeB) + " energy)."
-      + "<p class='verdict'>Be suspicious of a bargain on anything that runs all day. The shelf is where the discount is; the meter is where you pay it back.</p>";
+      + "Total cost of ownership over " + y + " years. A: <strong>" + fmt(totalA) + "</strong> (" + fmt(pa) + " to buy + " + fmt(lifeA) + " energy) · B: <strong>" + fmt(totalB) + "</strong> (" + fmt(pb_) + " to buy + " + fmt(lifeB) + " energy)."
+      + "<p class='verdict'>For an appliance that runs all day, a low price can cost you more in the end, because you pay for the extra energy every month.</p>";
     box.hidden = false;
   }
 
@@ -289,11 +296,11 @@
       var val = out * t;
       html += "Worth about <strong>" + fmt(val) + " a year</strong> at your tariff";
       if (cost !== null && val > 0){
-        html += " — first-pass payback <strong>" + yrs(cost/val) + "</strong> on the quoted price";
+        html += ", which gives a rough payback of <strong>" + yrs(cost/val) + "</strong> on the quoted price";
       }
       html += ".";
     }
-    html += "<p class='verdict'>A first pass, not a forecast: shading, panel orientation, export rates, and incentives move the real number. Ask the installer for their worst-month figure and the shade analysis for your actual roof — the guide's five solar questions are in Chapter 6.</p>";
+    html += "<p class='verdict'>This is a rough estimate. Shading, panel orientation, export rates and incentives will change the actual figure. Ask the installer for their worst-month figure and a shade analysis of your roof. Chapter 6 of the guide lists five questions to ask about solar.</p>";
     box.className = "result"; box.innerHTML = html; box.hidden = false;
   }
 
